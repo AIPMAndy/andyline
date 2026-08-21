@@ -1,0 +1,1431 @@
+/* ============================================================
+   AndyLine — Dashboard Styles
+   Dark editorial visual system.
+
+   Principles (from 4 design references):
+   - gc-minimal-zine: 70-90% quiet field, one visual event
+   - kimi-inspired: black + cobalt + silver-white, hierarchy through scale
+   - qiaomu-mondo: limited palette, negative space, geometric
+   - paul-rand: clean type hierarchy, restrained accents
+
+   Type: Newsreader (serif headlines) + Inter (sans body) + JetBrains Mono (data)
+   ============================================================ */
+
+:root {
+  /* Tell the browser to render native UI in the same scheme */
+  color-scheme: dark light;
+
+  /* Canvas */
+  --bg-deep:        #0A0A0A;
+  --bg:             #0E0E0E;
+  --bg-elevated:    #141414;
+  --bg-hover:       #1A1A1A;
+
+  /* Ink */
+  --ink:            #E8E6E0;
+  --ink-soft:       #BCB9B2;
+  --ink-muted:      #8A8780;
+  --ink-dim:        #5A5953;
+
+  /* Rules */
+  --rule:           #1C1C1C;
+  --rule-strong:    #2A2A2A;
+
+  /* Accent — single cobalt */
+  --accent:         #2563EB;
+  --accent-soft:    #1E40AF;
+  --accent-glow:    rgba(37, 99, 235, 0.12);
+  --accent-glow-strong: rgba(37, 99, 235, 0.22);
+
+  /* Status */
+  --status-cool:    #2563EB;
+  --status-warm:    #C0892E;
+  --status-hot:     #B0463A;
+
+  /* Confetti (single accent + white) */
+  --confetti-a:     #2563EB;
+  --confetti-b:     #E8E6E0;
+}
+
+/* Light theme: same palette structure, inverted values.
+   The dark editorial system defines the brand DNA; light mode re-uses
+   the same cobalt accent + cream ink + the same rule scale, so the
+   page reads identically in either mode. */
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Canvas */
+    --bg-deep:        #F4F1EA;
+    --bg:             #FAF8F2;
+    --bg-elevated:    #F0ECE3;
+    --bg-hover:       #E8E3D8;
+
+    /* Ink */
+    --ink:            #1A1814;
+    --ink-soft:       #4A4640;
+    --ink-muted:      #6E6A62;
+    --ink-dim:        #A09C92;
+
+    /* Rules */
+    --rule:           #E1DCCF;
+    --rule-strong:    #CFC9B9;
+
+    /* Accent — cobalt stays; renders slightly darker on cream for contrast */
+    --accent:         #1E40AF;
+    --accent-soft:    #1E3A8A;
+    --accent-glow:    rgba(30, 64, 175, 0.10);
+    --accent-glow-strong: rgba(30, 64, 175, 0.18);
+
+    /* Status */
+    --status-cool:    #1E40AF;
+    --status-warm:    #A06B1F;
+    --status-hot:     #8C2E22;
+
+    /* Confetti */
+    --confetti-a:     #1E40AF;
+    --confetti-b:     #1A1814;
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Fine grain texture — extremely subtle scan noise */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Restrained focus ring — keyboard users only. Coalesces to a soft cobalt
+   outline that reads as "active" rather than the chrome-blue browser default.
+   Inset by 2px to avoid clipping button corners.
+   Inputs and textareas handle their own focus via border-color. */
+:focus-visible:not(input):not(textarea):not(select) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button:focus-visible,
+.page-chip:focus-visible,
+.bookmark-item:focus-visible,
+.deferred-dismiss:focus-visible,
+.archive-toggle:focus-visible {
+  outline-offset: 1px;
+}
+
+/* ============================================================
+   FRAME — the editorial page
+   ============================================================ */
+.frame {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 64px 56px 96px;
+}
+
+/* ============================================================
+   MASTHEAD — header
+   ============================================================ */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 72px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.brand-mark {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+
+.brand-dot {
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+.brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.masthead-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.4px;
+}
+
+.meta-greeting {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-family: 'Newsreader', serif;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.meta-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--rule-strong);
+}
+
+.meta-date {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   SECTIONS — generic structural rule
+   ============================================================ */
+.section {
+  margin-bottom: 72px;
+}
+
+/* Last section breathes into colophon via .colophon's own margin-top,
+   so no extra bottom-space needed here. */
+
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.section-meta {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.4px;
+}
+
+.section-rule {
+  height: 1px;
+  background: var(--rule-strong);
+  margin-bottom: 36px;
+}
+
+/* ============================================================
+   OPEN TABS — mission grid
+   ============================================================ */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  align-items: stretch;
+}
+
+.mission-card {
+  background: var(--bg);
+  padding: 26px 26px 22px;
+  position: relative;
+  transition: background 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* Allow children with text-overflow:ellipsis to shrink past their
+     intrinsic min-width inside narrow grid columns (mobile, sidebar). */
+  min-width: 0;
+}
+
+.mission-card:hover {
+  background: var(--bg-elevated);
+}
+
+.mission-card.closing {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Thin left accent bar — quiet domain indicator.
+   Full-height left stripe acts as a card "spine"; color encodes status
+   (warm = duplicates, accent = active, dim = neutral). */
+.mission-card .status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--ink-dim);
+}
+
+.mission-card.has-amber-bar .status-bar {
+  background: var(--status-warm);
+}
+
+.mission-content {
+  padding-left: 8px;
+  min-width: 0;
+}
+
+.mission-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.mission-name {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+
+.open-tabs-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.open-tabs-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.open-tabs-badge.has-dupes {
+  color: var(--status-warm);
+  border: 1px solid var(--status-warm);
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.mission-card.has-neutral-bar .status-bar {
+  background: var(--ink-dim);
+  transition: background 0.18s ease;
+}
+
+.mission-card.has-neutral-bar:hover .status-bar {
+  background: var(--ink-muted);
+}
+
+.mission-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 24px;
+  background: var(--rule);
+  padding: 1px 0;
+  min-width: 0;
+}
+
+.page-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  background: var(--bg);
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+  text-decoration: none;
+  position: relative;
+  min-width: 0;
+}
+
+.page-chip:hover {
+  background: var(--bg-hover);
+  color: var(--ink);
+}
+
+.page-chip.is-active {
+  background: var(--bg-hover);
+  color: var(--ink);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.page-chip.is-active .chip-text {
+  font-weight: 500;
+}
+
+.chip-you-marker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 1px 5px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.page-chip.has-dupes {
+  color: var(--status-warm);
+}
+
+.chip-favicon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.chip-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.chip-dupe-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--status-warm);
+  letter-spacing: 0.5px;
+  padding: 1px 5px;
+  border: 1px solid var(--status-warm);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.chip-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: 8px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.page-chip:hover .chip-actions {
+  opacity: 1;
+}
+
+.chip-action {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-muted);
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip-action:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.chip-action svg {
+  width: 12px;
+  height: 12px;
+}
+
+.chip-action.chip-close:hover {
+  color: var(--status-hot);
+  border-color: var(--status-hot);
+}
+
+.page-chips-overflow {
+  display: none;
+}
+
+/* "+N more" expand affordance — inline editorial control.
+   Visually distinct from page chips: smaller, mono, lower contrast,
+   sits in the same rhythm as the footline above. */
+.page-chip-overflow {
+  margin-top: 2px;
+  padding: 6px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  transition: color 0.15s ease;
+}
+
+.page-chip-overflow:hover {
+  color: var(--accent);
+}
+
+.page-chip-overflow .chip-text {
+  font-weight: 400;
+}
+
+.expand-chips {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 8px 8px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  transition: color 0.15s ease;
+}
+
+.expand-chips:hover {
+  color: var(--accent);
+}
+
+.mission-meta {
+  position: absolute;
+  top: 32px;
+  right: 28px;
+  text-align: right;
+  display: none;
+}
+
+/* Persistent meta line — anchors card bottom, fills short cards gracefully.
+   For tall cards it's a quiet close; for short cards it eliminates the
+   "missing content" feeling that makes asymmetric rows look broken. */
+.mission-card-footline {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  min-height: 17px;
+}
+
+/* Empty variant — keeps the divider line as a quiet baseline, hides text.
+   Uses color:transparent so the border-top still draws at full opacity. */
+.mission-card-footline-empty {
+  color: transparent;
+}
+
+.footline-live {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.footline-audible {
+  color: var(--ink-muted);
+}
+
+.footline-mark {
+  display: inline-flex;
+  align-items: center;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  flex-shrink: 0;
+}
+
+.footline-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footline-meta {
+  color: var(--ink-dim);
+  font-weight: 400;
+}
+
+.footline-left,
+.footline-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* When hover foot activates, push footline visually behind it via spacing.
+   Footline stays; hover footer slides in above. */
+.mission-card:hover .mission-foot {
+  margin-top: 8px;
+}
+
+/* Hide the big "N tabs" on the right — the inline badge in mission-top is enough */
+.mission-page-count,
+.mission-page-label {
+  display: none;
+}
+
+/* Actions row — collapsed into a subtle hover-reveal footer.
+   "Close all" is a low-frequency bulk action and shouldn't dominate
+   every card's always-on real estate.
+   The footline above provides the divider; foot has no border-top. */
+.mission-foot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 0;
+  padding-top: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.22s ease, opacity 0.18s ease, margin-top 0.22s ease, padding-top 0.22s ease;
+}
+
+.mission-card:hover .mission-foot,
+.mission-card:focus-within .mission-foot {
+  max-height: 60px;
+  opacity: 1;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.mission-foot-action {
+  background: transparent;
+  border: none;
+  color: var(--ink-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  padding: 2px 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.mission-foot-action:hover {
+  color: var(--ink);
+}
+
+.mission-foot-action + .mission-foot-action {
+  margin-left: auto;
+}
+
+.mission-foot-action:hover[data-action="close-domain-tabs"],
+.mission-foot-action:hover[data-action="dedup-keep-one"] {
+  color: var(--status-hot);
+}
+
+.link-btn {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s ease;
+}
+
+.link-btn:hover {
+  color: var(--accent);
+}
+
+.link-btn svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ============================================================
+   BOOKMARKS — structured by folder
+   ============================================================ */
+.bookmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule-strong);
+  align-items: start;
+}
+
+.bookmark-group {
+  background: var(--bg);
+  padding: 24px 24px 22px;
+  transition: background 0.18s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.bookmark-group:hover {
+  background: var(--bg-elevated);
+}
+
+.bookmark-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bookmark-group-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bookmark-group-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  opacity: 0.7;
+}
+
+.bookmark-group-name {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+
+.bookmark-group-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bookmark-group-count-unit {
+  text-transform: uppercase;
+  margin-left: 2px;
+  opacity: 0.7;
+}
+
+.bookmark-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Footline — anchors card bottom, fills short groups gracefully. */
+.bookmark-group-footline {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  min-height: 17px;
+}
+
+.bookmark-foot-meta {
+  opacity: 0.7;
+}
+
+.bookmark-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  position: relative;
+}
+
+.bookmark-item.is-overflow[hidden] {
+  display: none;
+}
+
+.bookmark-item:hover {
+  opacity: 1;
+}
+
+.bookmark-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+
+.bookmark-item:hover::after {
+  transform: scaleX(1);
+}
+
+.bookmark-favicon {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 1px;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.bookmark-item:hover .bookmark-favicon {
+  opacity: 1;
+}
+
+.bookmark-title {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+  transition: color 0.15s ease;
+}
+
+.bookmark-item:hover .bookmark-title {
+  color: var(--ink);
+}
+
+.bookmark-subfolder {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+  margin-right: 6px;
+  letter-spacing: 0;
+}
+
+.bookmark-domain {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--ink-dim);
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bookmark-expand {
+  margin-top: 14px;
+  padding-top: 10px;
+  border: none;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.bookmark-expand:hover {
+  color: var(--accent);
+}
+
+.bookmark-expand-chevron {
+  width: 11px;
+  height: 11px;
+  display: inline-flex;
+  align-items: center;
+  color: currentColor;
+}
+
+.bookmark-expand-chevron svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.bookmark-expand.open .bookmark-expand-chevron svg {
+  transform: rotate(180deg);
+}
+
+/* ============================================================
+   SAVED FOR LATER — checklist
+   ============================================================ */
+.deferred-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.deferred-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: opacity 0.2s ease;
+}
+
+.deferred-item:last-child {
+  border-bottom: none;
+}
+
+.deferred-item.checked {
+  opacity: 0.4;
+}
+
+.deferred-item.checked .deferred-title {
+  text-decoration: line-through;
+}
+
+.deferred-item.removing {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.deferred-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  margin-top: 4px;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.deferred-checkbox:hover {
+  border-color: var(--accent);
+}
+
+.deferred-checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.deferred-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.deferred-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.deferred-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 400;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.deferred-title img {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.deferred-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.4px;
+  display: flex;
+  gap: 12px;
+}
+
+.deferred-dismiss {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-dim);
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.deferred-dismiss:hover {
+  color: var(--status-hot);
+  border-color: var(--status-hot);
+}
+
+.deferred-dismiss svg {
+  width: 11px;
+  height: 11px;
+}
+
+.deferred-empty {
+  padding: 32px 0;
+  color: var(--ink-muted);
+  font-style: italic;
+  font-family: 'Newsreader', serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Archive */
+.deferred-archive {
+  margin-top: 36px;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+
+.archive-toggle {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.15s ease;
+}
+
+.archive-toggle:hover {
+  color: var(--ink);
+}
+
+.archive-chevron {
+  width: 11px;
+  height: 11px;
+  display: inline-flex;
+  align-items: center;
+  color: currentColor;
+}
+
+.archive-chevron svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.archive-toggle.open .archive-chevron svg {
+  transform: rotate(180deg);
+}
+
+.archive-count {
+  color: var(--ink-dim);
+  font-size: 10px;
+}
+
+.archive-body {
+  margin-top: 16px;
+}
+
+.archive-search {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 8px 0;
+  margin-bottom: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.archive-search:focus {
+  border-color: var(--accent);
+}
+
+.archive-search::placeholder {
+  color: var(--ink-dim);
+}
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12.5px;
+}
+
+.archive-item:last-child {
+  border-bottom: none;
+}
+
+.archive-item-title {
+  color: var(--ink-soft);
+  text-decoration: none;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.archive-item-title:hover {
+  color: var(--accent);
+}
+
+.archive-item-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.4px;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.archive-empty {
+  padding: 14px 0;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-dim);
+  text-align: center;
+}
+
+/* ============================================================
+   EMPTY STATE — inbox zero
+   ============================================================ */
+.missions-empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  border: 1px dashed var(--rule-strong);
+}
+
+.empty-checkmark {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 16px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.empty-checkmark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.bookmarks-empty-state {
+  grid-column: 1 / -1;
+  padding: 56px 24px;
+  text-align: center;
+  border: 1px dashed var(--rule-strong);
+  background: var(--bg);
+}
+
+.bookmarks-empty-state .empty-title {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.bookmarks-empty-state .empty-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* Error variant — bookmarks API failed (permission revoked, corporate policy,
+   etc.). Different accent + a retry button so the user can act on it. */
+.bookmarks-empty-state.bookmarks-empty-error {
+  border-color: var(--status-warm);
+  background: var(--bg);
+}
+
+.empty-checkmark.empty-checkmark-error {
+  border-color: var(--status-warm);
+  color: var(--status-warm);
+}
+
+.bookmarks-empty-state .empty-subtitle[data-error="1"] {
+  color: var(--status-warm);
+  text-transform: none;
+  letter-spacing: 0.4px;
+  font-size: 10px;
+  max-width: 480px;
+  margin: 0 auto 18px;
+  line-height: 1.5;
+}
+
+.empty-action {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.empty-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.empty-title {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.empty-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   FOOTER — colophon
+   ============================================================ */
+.colophon {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.colophon-stats {
+  display: flex;
+  gap: 64px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--rule);
+  align-self: center;
+}
+
+.stat-num {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.section-count-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.colophon-credit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+}
+
+.mono-dim {
+  color: var(--ink-dim);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  padding: 12px 22px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 9999;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast .toast-check {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+}
+
+.toast .toast-check svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .frame {
+    padding: 48px 32px 64px;
+  }
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+  .bookmarks-grid {
+    grid-template-columns: 1fr;
+  }
+  .masthead {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 64px;
+  }
+  .colophon {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .colophon-stats {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .frame {
+    padding: 32px 20px 48px;
+  }
+  .bookmark-domain {
+    display: none;
+  }
+}

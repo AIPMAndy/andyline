@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AndyLine</title>
+
+  <!-- Editorial type pairing: Newsreader (serif headlines) + Inter (sans body) + JetBrains Mono (data/numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+
+  <!-- ================================================================
+       HEADER — typographic logotype + date / greeting
+       ================================================================ -->
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark">AndyLine</span>
+      <span class="brand-dot">·</span>
+      <span class="brand-tag">mission control</span>
+    </div>
+    <div class="masthead-meta">
+      <span class="meta-greeting" id="greeting"></span>
+      <span class="meta-divider"></span>
+      <span class="meta-date" id="dateDisplay"></span>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       OPEN TABS — primary section, grouped by domain
+       ================================================================ -->
+  <section class="section section-open" id="openTabsSection" style="display:none">
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <span class="section-title">Right now</span>
+      <span class="section-meta" id="openTabsSectionCount"></span>
+    </div>
+    <div class="section-rule"></div>
+    <div class="mission-grid" id="openTabsMissions"></div>
+  </section>
+
+  <!-- ================================================================
+       BOOKMARKS — structured by parent folder
+       ================================================================ -->
+  <section class="section section-bookmarks" id="bookmarksSection" style="display:none">
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <span class="section-title">Bookmarks</span>
+      <span class="section-meta" id="bookmarksSectionCount"></span>
+    </div>
+    <div class="section-rule"></div>
+    <div class="bookmarks-grid" id="bookmarksGrid"></div>
+  </section>
+
+  <!-- ================================================================
+       SAVED FOR LATER — already-loved checklist
+       ================================================================ -->
+  <section class="section section-deferred" id="deferredColumn" style="display:none">
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <span class="section-title">Saved for later</span>
+      <span class="section-meta" id="deferredCount"></span>
+    </div>
+    <div class="section-rule"></div>
+
+    <ul class="deferred-list" id="deferredList"></ul>
+
+    <div class="deferred-empty" id="deferredEmpty" style="display:none">
+      Nothing saved. Living in the moment.
+    </div>
+
+    <div class="deferred-archive" id="deferredArchive" style="display:none">
+      <button class="archive-toggle" id="archiveToggle">
+        <svg class="archive-chevron" id="archiveChevron"></svg>
+        Archive
+        <span class="archive-count" id="archiveCount"></span>
+      </button>
+      <div class="archive-body" id="archiveBody" style="display:none">
+        <input type="text" class="archive-search" id="archiveSearch" placeholder="Search archived tabs...">
+        <div class="archive-list" id="archiveList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       FOOTER — stats + brand
+       ================================================================ -->
+  <footer class="colophon">
+    <div class="colophon-stats">
+      <div class="stat">
+        <span class="stat-num" id="statTabs">—</span>
+        <span class="stat-label">tabs open</span>
+      </div>
+      <div class="stat stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="statBookmarks">—</span>
+        <span class="stat-label">in library</span>
+      </div>
+    </div>
+    <div class="colophon-credit">
+      <span class="mono-dim">AndyLine · rewritten for Andy</span>
+    </div>
+  </footer>
+
+</div><!-- end .frame -->
+
+<!-- ================================================================
+     TOAST — action confirmation
+     ================================================================ -->
+<div class="toast" id="toast">
+  <svg class="toast-check" id="toastCheck"></svg>
+  <span id="toastText"></span>
+</div>
+
+<!-- Personal config (optional) -->
+<script src="config.local.js" onerror="/* no personal config, that's fine */"></script>
+<script src="app.js"></script>
+</body>
+</html>
