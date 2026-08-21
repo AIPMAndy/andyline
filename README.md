@@ -1,60 +1,98 @@
+<div align="right">
+
+**[English](README.md)** · [简体中文](README.zh-CN.md)
+
+</div>
+
 # AndyLine
 
-**Keep tabs on your tabs.**
+### A new-tab page that reads like a paper, not a dashboard.
 
-AndyLine is a Chrome extension that replaces your new tab page with a quiet dashboard of everything you have open and everything you've bookmarked. Tabs are grouped by domain, with homepages (Gmail, X, LinkedIn, etc.) pulled into their own group. Bookmarks are grouped by folder. Close tabs with a satisfying swoosh, save the rest for later.
+AndyLine replaces Chrome's new-tab page with a quiet, editorial layout of every tab you have open and every bookmark you've kept. Tabs are grouped by domain, with homepages pulled into their own card. Bookmarks are grouped by folder. Saved-for-later sits at the bottom like a reading list.
 
-No server. No account. No external API calls. Just a Chrome extension.
+No server. No account. No external API calls. No telemetry. Just a Chrome extension.
 
----
-
-## Install with a coding agent
-
-Send your coding agent (Claude Code, Codex, etc.) this repo and say **"install this"**:
-
-```
-https://github.com/AIPMAndy/andyline
-```
-
-The agent will walk you through it. Takes about 1 minute.
+![AndyLine — editorial new-tab page showing tabs grouped by domain, bookmarks by folder, and saved-for-later checklist](docs/images/hero-light.png)
 
 ---
 
-## Features
+## Install in 3 minutes
 
-- **See all your tabs at a glance** on a clean grid, grouped by domain
-- **Homepages group** pulls Gmail inbox, X home, YouTube, LinkedIn, GitHub homepages into one card
-- **Bookmarks panel** organized by top-level folder, with sub-folders laid out as their own cards
-- **Close tabs with style** with swoosh sound + confetti burst
-- **Duplicate detection** flags when you have the same page open twice, with one-click cleanup
-- **Click any tab to jump to it** across windows, no new tab opened
-- **Save for later** bookmark tabs to a checklist before closing them
-- **Localhost grouping** shows port numbers next to each tab so you can tell your vibe coding projects apart
-- **System theme** follows your OS light/dark preference automatically
-- **Expandable groups** show the first 8 tabs with a clickable "+N more"
-- **100% local** your data never leaves your machine
-- **Pure Chrome extension** no server, no Node.js, no npm, no setup beyond loading the extension
+### Option A — Send the repo to a coding agent
 
----
+Tell Claude Code, Codex, or any coding agent:
 
-## Manual Setup
+> Install https://github.com/AIPMAndy/andyline
 
-**1. Clone the repo**
+The agent will clone, load the extension, and walk you through enabling it. About one minute of your time.
+
+### Option B — Manual install
 
 ```bash
 git clone https://github.com/AIPMAndy/andyline.git
 ```
 
-**2. Load the Chrome extension**
-
-1. Open Chrome and go to `chrome://extensions`
-2. Enable **Developer mode** (top-right toggle)
+1. Open Chrome and visit `chrome://extensions`
+2. Toggle **Developer mode** on (top-right corner)
 3. Click **Load unpacked**
-4. Navigate to the `extension/` folder inside the cloned repo and select it
+4. Select the `extension/` folder inside the cloned repo
 
-**3. Open a new tab**
+Open a new tab. AndyLine is your home now.
 
-You'll see AndyLine.
+---
+
+## What makes it different
+
+**Editorial, not informational.** Most new-tab pages are status bars — counts, sparklines, weather. AndyLine reads like a printed broadsheet: serif headlines, mono captions, generous margins, a single accent color. It is meant to slow you down by half a second, not speed you up.
+
+**Three surfaces, zero settings.** Right now, Bookmarks, Saved for later. Every section is visible by default, every behavior is a sensible default. There are no toggles, no themes to pick, no accounts to configure.
+
+**Hand-drawn iconography.** Sixty-two icons, drawn by hand at 16×16, stroke-width 1.25, square line caps. No icon font, no sprite sheet, no emoji. Each domain's icon is shaped for that domain — Gmail is an envelope, GitHub is an octocat silhouette, Stratechery is a paragraph mark.
+
+**System theme, automatic.** Follows your OS light/dark preference. There is no in-app toggle because the right answer is already on your machine.
+
+**Local-first, by construction.** Saved tabs and bookmarks are read directly from Chrome. Deferred items live in `chrome.storage.local`. Nothing is sent over the wire.
+
+---
+
+## Light and dark
+
+Both modes ship. The palette inverts — warm cream paper becomes cream-on-charcoal — but the typography, spacing, and section rhythm are identical. There is no "day mode" or "night mode" in the UI; AndyLine simply is.
+
+| Light | Dark |
+|:-----:|:----:|
+| ![AndyLine light mode](docs/images/hero-light.png) | ![AndyLine dark mode](docs/images/hero-dark.png) |
+
+---
+
+## First-run, before you have any tabs
+
+If you just installed Chrome and have never used bookmarks, the page is not broken — it is calm. The masthead is still there, the date still greets you, and the colophon still tells you what AndyLine is.
+
+![AndyLine empty state — first-run experience before bookmarks and tabs exist](docs/images/first-run.png)
+
+> No bookmarks saved.
+> *ADD SOME TO SEE THEM HERE.*
+
+The right-now section hides itself when there is nothing to manage. Saved for later shows *Nothing saved. Living in the moment.* This is on purpose. A new-tab page that fills with apology text when you have nothing to apologize for is a worse product.
+
+---
+
+## Features
+
+- **Domain grouping** — every open tab collapses into its domain. GitHub, Gmail, X, Notion, YouTube, Hacker News — each becomes one card.
+- **Homepages card** — Gmail inbox, X home, YouTube, LinkedIn, GitHub home, Notion home are lifted to the top in their own group so you can jump to "where I usually start" in one click.
+- **Bookmarks panel** — organized by top-level Chrome bookmarks folder. Sub-folders become sub-cards. Each folder card shows six items plus a `+N more` expander.
+- **Duplicate detection** — when the same page is open twice, the card gets a `1 DUPLICATE` chip and a `Close 1` action.
+- **Active-tab live marker** — the currently-focused tab gets a cobalt `LIVE` dot so you always know which window owns your attention.
+- **Save for later** — checkbox a tab before closing it. Saved items appear at the bottom in a checklist with relative timestamps (`2 days ago`, `30 min ago`, `7 hrs ago`).
+- **Archive with search** — completed saved items collapse into an Archive section with an inline search field.
+- **Swoosh + confetti** — closing a tab fires a synthesized swoosh (Web Audio, no files) and a small confetti burst.
+- **Localhost port labels** — `localhost:3000`, `localhost:5173`, `localhost:8080` are tagged with their port numbers so you can tell your vibe-coding projects apart.
+- **Cross-window jumps** — clicking a tab focuses its window without opening a new tab.
+- **System theme** — `prefers-color-scheme: light | dark`, no in-app toggle.
+- **100% local** — your data never leaves your machine.
+- **Pure Chrome extension** — no server, no Node.js, no npm, no build step beyond `git clone`.
 
 ---
 
@@ -62,33 +100,144 @@ You'll see AndyLine.
 
 ```
 You open a new tab
-  -> AndyLine shows your open tabs grouped by domain
-  -> Bookmarks are laid out by folder, just below
-  -> Homepages (Gmail, X, etc.) get their own group at the top
-  -> Click any tab title to jump to it
-  -> Close groups you're done with (swoosh + confetti)
-  -> Save tabs for later before closing them
+  → AndyLine reads chrome.tabs.query()
+  → Tabs are grouped by domain (hostname → eTLD+1)
+  → Homepages (Gmail inbox, X home, etc.) are extracted into a top card
+  → chrome.bookmarks.getTree() returns your folder structure
+  → Each top-level folder becomes a bookmark card
+  → chrome.storage.local returns your saved-for-later checklist
+  → All three sections render side by side, in order: Right now · Bookmarks · Saved for later
+  → Click a tab title → chrome.tabs.update(tabId, {active: true}) + chrome.windows.update(windowId, {focused: true})
+  → Check a saved item → moves to Archive
+  → Close a tab → swoosh + confetti, then chrome.tabs.remove(tabId)
 ```
 
-Everything runs inside the Chrome extension. No external server, no API calls, no data sent anywhere. Saved tabs are stored in `chrome.storage.local`.
+Everything runs inside the Chrome extension sandbox. No external server, no API calls, no data sent anywhere. The extension has zero network permissions in `manifest.json`.
 
 ---
 
 ## Tech stack
 
-| What | How |
-|------|-----|
-| Extension | Chrome Manifest V3 |
-| Storage | chrome.storage.local |
-| Sound | Web Audio API (synthesized, no files) |
-| Animations | CSS transitions + JS confetti particles |
+| Layer | Choice | Why |
+|------|--------|-----|
+| Extension platform | Chrome Manifest V3 | Required for new Chrome extensions; future-proof |
+| Storage | `chrome.storage.local` | Per-extension, sandboxed, survives browser restarts |
+| Sound | Web Audio API (synthesized) | No audio files in the repo, no CDN dependency |
+| Animations | CSS transitions + small JS particle system | No animation library, no jank |
+| Typography | Newsreader (serif), Inter (sans), JetBrains Mono (data) | Editorial pairing that reads like print |
+| Accent | Single cobalt (`#1d4ed8`) | One color, used consistently across both themes |
+| Build | None | Plain HTML + CSS + JS. Open the folder and edit. |
+
+Total extension footprint: **three files** (`manifest.json`, `index.html`, `app.js` + `style.css` + 62 SVG icons). No `node_modules`. No bundler. No TypeScript compile step.
 
 ---
+
+## Repository layout
+
+```
+andyline/
+├── extension/                  ← Chrome extension source
+│   ├── manifest.json
+│   ├── index.html
+│   ├── app.js
+│   ├── style.css
+│   ├── icons/                  ← 62 hand-drawn SVG glyphs (16×16)
+│   └── icons-large/            ← Extension toolbar icon (128, 48, 32, 16)
+├── docs/
+│   └── images/                 ← README screenshots (hero-light, hero-dark, first-run)
+├── AGENTS.md                   ← Onboarding guide for coding agents
+├── README.md                   ← English (this file)
+├── README.zh-CN.md             ← 简体中文
+├── LICENSE                     ← MIT
+└── icon-256.png                ← Store icon
+```
+
+---
+
+## Privacy
+
+AndyLine is fully local. The extension declares these permissions in `manifest.json`:
+
+- `tabs` — to read open tabs and switch to them
+- `bookmarks` — to read your bookmark tree
+- `storage` — to persist saved-for-later items
+- `chrome_url_overrides.newtab` — to replace the new-tab page
+
+The extension **does not** declare:
+
+- `host_permissions` — no page content access, no cross-origin reads
+- `web_accessible_resources` — nothing is exposed to web pages
+- `scripting` — no code is injected into any tab
+- Any URL in `permissions` or `host_permissions` — no network requests are made
+
+There is no analytics SDK, no telemetry endpoint, no remote config. If you want to verify, open DevTools on the new-tab page, switch to the Network tab, and watch zero requests leave your machine.
+
+---
+
+## Roadmap
+
+**Shipped**
+
+- Domain grouping with homepages card
+- Bookmarks panel organized by top-level folder
+- Save-for-later checklist + archive with search
+- Duplicate detection
+- System theme (light/dark)
+- Hand-drawn SVG iconography (62 domains)
+- Cross-window tab focus
+- Swoosh + confetti on close
+
+**Next**
+
+- Keyboard shortcut (`⌘K` / `Ctrl+K`) for power-user navigation
+- Per-domain mute (auto-close all GitHub tabs older than 7 days)
+- Workspace profiles (different saved-for-later sets per project)
+
+**Considering**
+
+- Firefox port (the extension uses no Chrome-only APIs beyond the Manifest V3 surface)
+- Import/export of saved-for-later items as JSON / Markdown
+
+Have an idea? Open an issue with the `enhancement` label. Or open a PR — see `AGENTS.md` for the agent-friendly contribution flow.
+
+---
+
+## FAQ
+
+**Why does the right-now section sometimes hide itself?**
+If you have zero tabs across all your Chrome windows (rare, but possible during browser restart), the section disappears. It returns the moment you open any tab.
+
+**Why no settings panel?**
+Every behavior is a default. If you want to change a default, that's a feature request — file it as an issue. We have found that settings menus are how products avoid opinion.
+
+**Why serif type?**
+Most new-tab pages use the same system sans. We wanted something that reads different from your other tabs at a glance. Newsreader is a contemporary revival of newspaper type — it slows you down by half a second, which is the entire point.
+
+**Why no icon font?**
+Icon fonts render differently across operating systems and break when the user has ad blockers. Sixty-two SVGs weigh less than 30 KB total and render identically everywhere.
+
+**Does it work on Brave / Arc / Edge?**
+Yes. Any Chromium-based browser that supports Manifest V3 will load AndyLine. We test on Chrome stable.
+
+**Does it work on Firefox?**
+Not yet. Manifest V3 support in Firefox is incomplete. A Firefox port is on the roadmap.
+
+**Can I sync saved-for-later across devices?**
+Not yet. Saved items live in `chrome.storage.local`, which is per-machine. If you sign into Chrome, bookmarks sync natively; saved-for-later does not.
+
+**Why "AndyLine"?**
+Because it sounds like the quiet line of tabs at the top of your browser. Also: it is not "Tab Out", which was the source it forked from.
+
+---
+
+## Contributing
+
+Bug reports and pull requests are welcome. Read [`AGENTS.md`](AGENTS.md) for the agent-friendly contribution workflow. If you want to add a new domain icon, follow the 16×16, stroke-width 1.25, square-cap style guide and add it to `extension/icons/`.
 
 ## License
 
-MIT
+MIT — see [`LICENSE`](LICENSE).
 
 ---
 
-Built by Andy
+<sub>Built as a small editorial experiment in Chrome extension design. <a href="https://github.com/AIPMAndy/andyline">github.com/AIPMAndy/andyline</a></sub>
