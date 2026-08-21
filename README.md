@@ -1,8 +1,8 @@
-<div align="right">
-
-**[English](README.md)** · [简体中文](README.zh-CN.md)
-
-</div>
+<p align="right">
+  <a href="README.md"><b>English</b></a>
+  &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
 # AndyLine
 
