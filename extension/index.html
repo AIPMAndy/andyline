@@ -117,8 +117,10 @@
   <span id="toastText"></span>
 </div>
 
-<!-- Personal config (optional) -->
-<script src="config.local.js" onerror="/* no personal config, that's fine */"></script>
+<!-- Personal config (optional). Errors are intentionally ignored: this file
+     is not shipped with the extension; it is for users who want a personal
+     override. Missing file is the expected default. -->
+<script src="config.local.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

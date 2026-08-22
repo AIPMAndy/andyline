@@ -788,7 +788,7 @@ function buildOverflowChips(hiddenTabs, urlCounts = {}, focusedTabId = null) {
     try { domain = new URL(tab.url).hostname; } catch {}
     const faviconUrl = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=16` : '';
     return `<div class="page-chip clickable${chipClass ? ' ' + chipClass : ''}" data-action="focus-tab" data-tab-url="${safeUrl}" title="${safeTitle}">
-      ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="" onerror="this.style.display='none'">` : ''}
+      ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="">` : ''}
       <span class="chip-text">${label}</span>${dupeTag}
       <div class="chip-actions">
         <button class="chip-action chip-save" data-action="defer-single-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" title="Save for later">
@@ -878,7 +878,7 @@ function renderDomainCard(group, focusedTabId = null) {
     const faviconUrl = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=16` : '';
     const youMarker = isFocused ? `<span class="chip-you-marker" aria-label="Current tab"><span class="footline-mark">${ICONS.live}</span><span class="footline-word">you</span></span>` : '';
     return `<div class="page-chip ${chipClasses}" data-action="focus-tab" data-tab-url="${safeUrl}" title="${safeTitle}">
-      ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="" onerror="this.style.display='none'">` : ''}
+      ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="">` : ''}
       <span class="chip-text">${label}</span>${dupeTag}${youMarker}
       <div class="chip-actions">
         <button class="chip-action chip-save" data-action="defer-single-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" title="Save for later">
@@ -1031,7 +1031,7 @@ function renderDeferredItem(item) {
       <input type="checkbox" class="deferred-checkbox" data-action="check-deferred" data-deferred-id="${item.id}">
       <div class="deferred-info">
         <a href="${item.url}" target="_blank" rel="noopener" class="deferred-title" title="${(item.title || '').replace(/"/g, '&quot;')}">
-          <img src="${faviconUrl}" alt="" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px" onerror="this.style.display='none'">${item.title || item.url}
+          <img class="deferred-favicon" src="${faviconUrl}" alt="" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px">${item.title || item.url}
         </a>
         <div class="deferred-meta">
           <span>${domain}</span>
@@ -1310,7 +1310,7 @@ function renderBookmarkItem(item, groupName, isOverflow = false) {
 
   return `
     <li class="bookmark-item ${isOverflow ? 'is-overflow' : ''}" ${isOverflow ? 'hidden' : ''} data-action="open-bookmark" data-bookmark-url="${safeUrl}" data-bookmark-id="${safeId}" title="${safeTitle}">
-      ${favicon ? `<img class="bookmark-favicon" src="${favicon}" alt="" onerror="this.style.display='none'">` : ''}
+      ${favicon ? `<img class="bookmark-favicon" src="${favicon}" alt="">` : ''}
       <span class="bookmark-title">${item.title || item.url}</span>
       <span class="bookmark-domain">${item.domain || ''}</span>
     </li>
@@ -1838,6 +1838,16 @@ document.addEventListener('input', async (e) => {
     console.warn('[andyline] Archive search failed:', err);
   }
 });
+
+// Hide any favicon <img> that fails to load (Google S2 endpoint or 404).
+// Done via delegated listener instead of inline onerror because Manifest V3
+// new-tab CSP forbids inline event handlers.
+document.addEventListener('error', (e) => {
+  const t = e.target;
+  if (t && t.tagName === 'IMG' && (t.classList.contains('chip-favicon') || t.classList.contains('bookmark-favicon') || t.classList.contains('deferred-favicon'))) {
+    t.style.display = 'none';
+  }
+}, true);
 
 
 /* ----------------------------------------------------------------
