@@ -86,8 +86,23 @@ Once the extension is loaded:
 > 6. **Click "Close all N tabs"** on a group to close the whole thing.
 > 7. **Duplicate tabs** are flagged with an amber "(2x)" badge. Click "Close duplicates" to keep one copy.
 > 8. **Save a tab for later** by clicking the bookmark icon before closing it. Saved tabs appear in the checklist at the bottom.
+> 9. **Click Groups** in the masthead (or the toolbar icon) to open the second page: every native Chrome tab group, across every window. Each group card has **Focus**, **Collapse**, and **Close group** — the last one asks for a one-group confirmation first.
 >
 > That's it! No server to run, no config files. Everything works right away.
+
+---
+
+## Step 4 -- Groups dashboard (1.1.0)
+
+AndyLine now declares `tabGroups` in `manifest.json` and ships a second page, `extension/groups.html`.
+
+- **New tab page (`index.html`)**: the masthead shows `N groups · M loose` next to the Groups link.
+- **Groups page (`groups.html`)**: reads `chrome.tabGroups.query({})` plus `chrome.tabs.query({})`, renders one card per group with colour, title, tabs, hosts, active/pinned counts, and window.
+- **Actions**: Focus a group, collapse/expand it, or close it. Close always opens a modal listing the tabs in that one group; it never closes ungrouped tabs.
+- **Toolbar icon**: opens `groups.html`, reusing an existing dashboard tab instead of creating duplicates.
+- **Preview without installing**: `http://127.0.0.1:8768/groups.html?demo=1` after `python3 -m http.server 8768` inside `extension/`. Demo data is clearly labelled and all actions are disabled.
+
+After changing the manifest, reload the extension in `chrome://extensions` so Chrome grants `tabGroups`.
 
 ---
 
@@ -96,4 +111,5 @@ Once the extension is loaded:
 - AndyLine is a pure Chrome extension. No server, no Node.js, no npm.
 - Saved tabs are stored in `chrome.storage.local` (persists across sessions).
 - 100% local. No data is sent to any external service.
+- `tabGroups` permission is required for the second page; `groups.html` is also registered as the extension options page.
 - To update: `cd andyline && git pull`, then reload the extension in `chrome://extensions`.

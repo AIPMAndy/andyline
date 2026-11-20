@@ -84,6 +84,23 @@ chrome.tabs.onUpdated.addListener(() => {
   updateBadge();
 });
 
+// ─── Toolbar action ───────────────────────────────────────────────────────────
+
+// The badge shows tab pressure; clicking the icon opens the groups dashboard.
+// Reuse an existing dashboard tab instead of creating a second copy.
+chrome.action.onClicked.addListener(async () => {
+  const groupsUrl = chrome.runtime.getURL('groups.html');
+  const existing = await chrome.tabs.query({ url: groupsUrl });
+
+  if (existing.length > 0) {
+    await chrome.tabs.update(existing[0].id, { active: true });
+    await chrome.windows.update(existing[0].windowId, { focused: true });
+    return;
+  }
+
+  await chrome.tabs.create({ url: groupsUrl });
+});
+
 // ─── Initial run ─────────────────────────────────────────────────────────────
 
 // Run once immediately when the service worker first loads

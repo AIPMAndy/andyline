@@ -1,13 +1,17 @@
 {
   "manifest_version": 3,
   "name": "AndyLine",
-  "version": "1.0.0",
-  "description": "AndyLine — your open tabs and bookmarks, on one quiet field. Mission control for people who leave too many tabs open.",
-  "permissions": ["tabs", "activeTab", "storage", "bookmarks"],
+  "version": "1.1.0",
+  "description": "AndyLine — your tabs, native tab groups, and bookmarks on one quiet field. Mission control for people who leave too many tabs open.",
+  "permissions": ["tabs", "activeTab", "storage", "bookmarks", "tabGroups"],
   "chrome_url_overrides": { "newtab": "index.html" },
+  "options_ui": {
+    "page": "groups.html",
+    "open_in_tab": true
+  },
   "background": { "service_worker": "background.js" },
   "action": {
-    "default_title": "AndyLine",
+    "default_title": "AndyLine · Groups",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png"

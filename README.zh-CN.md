@@ -8,7 +8,7 @@
 
 ### 把新标签页做成一份安静的报纸,而不是仪表盘。
 
-AndyLine 用一个克制的版面取代 Chrome 默认的新标签页:你打开的所有标签、收藏的所有书签、想回头读的所有页面 — 全部平铺在一屏。标签按域名分组,首页被单独拎出来;书签按文件夹分组;「稍后读」放在最底部,像一份阅读清单。
+AndyLine 用一个克制的版面取代 Chrome 默认的新标签页:你打开的所有标签、收藏的所有书签、想回头读的所有页面 — 全部平铺在一屏。标签按域名分组,首页被单独拎出来;书签按文件夹分组;「稍后读」放在最底部,像一份阅读清单。Chrome 原生标签组则有第二个页面 — 一个可以看见、定位、折叠、整组关闭的控制室。
 
 没有服务器。没有账号。没有外网请求。没有埋点。只是一个 Chrome 扩展。
 
@@ -45,7 +45,7 @@ git clone https://github.com/AIPMAndy/andyline.git
 
 **编辑感,不是信息感。** 多数新标签页是状态栏 — 数字、迷你图表、天气。AndyLine 的灵感来自一份实体报纸:衬线大标题、等宽小字说明、克制的留白、唯一的钴蓝点缀。它想让你慢半秒,而不是更快。
 
-**三个版面,零设置项。** 01 当前 · 02 书签 · 03 稍后读。每一栏都默认显示,每一个行为都是合理默认。没有开关、没有主题选择、没有账号配置。
+**四个版面,零设置项。** 01 当前 · 02 书签 · 03 稍后读 · 04 分组。每一栏都默认显示,每一个行为都是合理默认。没有开关、没有主题选择、没有账号配置。
 
 **手绘图标库。** 62 个图标,全部手画,16×16,1.25 描边宽度,方形端点。不是图标字体,不是 sprite sheet,不是 emoji。每个域名有自己的形状 — Gmail 是信封,GitHub 是 octocat 剪影,Stratechery 是段落符号。
 
@@ -81,6 +81,8 @@ git clone https://github.com/AIPMAndy/andyline.git
 ## 功能清单
 
 - **按域名分组** — 每个打开的标签归到自己的域名卡片。GitHub、Gmail、X、Notion、YouTube、Hacker News,每个一张卡。
+- **原生标签组看板** — 第二个页面读取所有窗口的 `chrome.tabGroups` 分组。每张卡显示分组颜色、标签、域名、活动/固定数量,并提供定位、折叠、整组关闭;关闭前只确认这一组。
+- **刊头分组计数** — 新标签页的 Groups 链接旁显示 `N 组 · M 个散落`,不用打开第二个页面就能看到浏览器压力。
 - **首页卡片** — Gmail 收件箱、X 首页、YouTube、LinkedIn、GitHub 首页、Notion 首页被拎到最上面,组成一个独立的组,一键跳到「我通常开始的地方」。
 - **书签面板** — 按 Chrome 书签的顶级文件夹组织。子文件夹变成子卡片。每张卡片显示六项 + 一个「+N 更多」展开器。
 - **重复检测** — 同一个页面开两次时,卡片会出现「1 重复」标签,带「关闭 1 个」按钮。
@@ -108,6 +110,9 @@ git clone https://github.com/AIPMAndy/andyline.git
   → chrome.storage.local 返回你的稍后读清单
   → 三个栏目按顺序渲染:01 当前 · 02 书签 · 03 稍后读
   → 点击标签标题 → chrome.tabs.update(tabId, {active: true}) + chrome.windows.update(windowId, {focused: true})
+  → 点击 Groups → groups.html 调 chrome.tabGroups.query()
+  → 每个分组一张卡:颜色、标题、标签、窗口、活动/固定数量
+  → 关闭分组 → 确认后 chrome.tabs.remove(该组全部 tab id)
   → 勾选稍后读项 → 自动归档
   → 关闭标签 → 嗖声 + 彩屑,然后 chrome.tabs.remove(tabId)
 ```
@@ -128,7 +133,7 @@ git clone https://github.com/AIPMAndy/andyline.git
 | 点缀色 | 单一钴蓝(`#1d4ed8`) | 一种颜色,在两种主题里都一致 |
 | 构建 | 无 | 原生 HTML + CSS + JS。打开文件夹就能改。 |
 
-扩展体积:**三个核心文件**(`manifest.json`、`index.html`、`app.js` + `style.css` + 62 个 SVG 图标)。没有 `node_modules`。没有打包器。没有 TypeScript 编译步骤。
+扩展体积:**七个核心文件**(`manifest.json`、`index.html`、`app.js`、`style.css`、`groups.html`、`groups.js`、`groups.css` + 62 个 SVG 图标)。没有 `node_modules`。没有打包器。没有 TypeScript 编译步骤。
 
 ---
 
@@ -138,9 +143,12 @@ git clone https://github.com/AIPMAndy/andyline.git
 andyline/
 ├── extension/                  ← Chrome 扩展源码
 │   ├── manifest.json
-│   ├── index.html
+│   ├── index.html             ← 新标签页
 │   ├── app.js
 │   ├── style.css
+│   ├── groups.html            ← 标签组控制室
+│   ├── groups.js
+│   ├── groups.css
 │   ├── icons/                  ← 62 个手绘 SVG 字形(16×16)
 │   └── icons-large/            ← 扩展工具栏图标(128, 48, 32, 16)
 ├── docs/
@@ -159,6 +167,7 @@ andyline/
 AndyLine 完全本地。扩展在 `manifest.json` 中声明的权限:
 
 - `tabs` — 读取打开的标签、切换到它们
+- `tabGroups` — 读取 Chrome 原生标签组、折叠分组
 - `bookmarks` — 读取书签树
 - `storage` — 持久化稍后读项目
 - `chrome_url_overrides.newtab` — 替换新标签页
@@ -179,6 +188,7 @@ AndyLine 完全本地。扩展在 `manifest.json` 中声明的权限:
 **已上线**
 
 - 按域名分组 + 首页卡片
+- Chrome 原生标签组看板(第二个页面)
 - 按顶级文件夹组织的书签面板
 - 稍后读清单 + 带搜索的归档
 - 重复检测

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AndyLine · Groups</title>
+
+  <!-- Same editorial type pairing as the new-tab page. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="groups.css">
+</head>
+<body>
+<div class="frame frame-wide">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark">AndyLine</span>
+      <span class="brand-dot">·</span>
+      <span class="brand-tag">tab groups</span>
+    </div>
+    <nav class="masthead-nav" aria-label="Views">
+      <a class="nav-link" href="index.html" data-action="open-tabs">Tabs</a>
+      <a class="nav-link is-current" href="groups.html">Groups</a>
+      <span class="meta-date" id="groupsDate"></span>
+    </nav>
+  </header>
+
+  <section class="groups-hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">Every group · every window</div>
+      <h1 class="hero-title" id="heroTitle">Close whole trains<br>of <em>thought.</em></h1>
+      <p class="hero-sub">
+        This is the quiet control room for Chrome's native tab groups.
+        See every group across every window, open its tabs, collapse it,
+        or close it in one deliberate move. <strong>No bulk clicking, no surprises.</strong>
+      </p>
+    </div>
+
+    <div class="hero-stats" aria-label="Group totals">
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="statGroups">—</span>
+        <span class="hero-stat-label">groups</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="statGroupedTabs">—</span>
+        <span class="hero-stat-label">grouped tabs</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="statLooseTabs">—</span>
+        <span class="hero-stat-label">loose tabs</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="statWindows">—</span>
+        <span class="hero-stat-label">windows</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="groups-banner" id="groupsBanner" role="status"></div>
+
+  <div class="groups-toolbar" aria-label="Filter groups">
+    <button class="filter-pill is-active" data-filter="all">All</button>
+    <button class="filter-pill" data-filter="agent">Agent-like</button>
+    <button class="filter-pill" data-filter="single">Single tab</button>
+    <button class="filter-pill" data-filter="collapsed">Collapsed</button>
+    <input class="groups-search" id="groupsSearch" type="search" placeholder="Search group or tab title..." autocomplete="off">
+    <span class="toolbar-spacer"></span>
+    <button class="refresh-btn" id="refreshGroups">Refresh</button>
+  </div>
+
+  <section class="groups-section" id="groupsSection" aria-labelledby="groupsLabel">
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <span class="section-title" id="groupsLabel">Groups</span>
+      <span class="section-meta" id="groupsMeta"></span>
+    </div>
+    <div class="section-rule"></div>
+
+    <div class="groups-grid" id="groupsGrid"></div>
+
+    <div class="groups-empty" id="groupsEmpty">
+      <h3>No groups in this view.</h3>
+      <p>Clear the filter, or open a few tabs and group them in Chrome. They will appear here.</p>
+    </div>
+  </section>
+
+  <section class="loose-section" id="looseSection" aria-labelledby="looseLabel">
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <span class="section-title" id="looseLabel">Outside groups</span>
+      <span class="section-meta" id="looseMeta"></span>
+    </div>
+    <div class="section-rule"></div>
+
+    <div class="loose-card">
+      <div class="loose-copy">
+        <h3>Loose tabs</h3>
+        <p>
+          These tabs are outside any group. They are usually recent work in progress,
+          so this page leaves them alone. Clean them up from the Tabs view when you are ready.
+        </p>
+        <div class="loose-list" id="looseList"></div>
+      </div>
+      <a class="loose-action" href="index.html" data-action="open-tabs">Review in Tabs view →</a>
+    </div>
+  </section>
+
+  <footer class="groups-footer">
+    <p>AndyLine · local only · no server</p>
+    <a href="index.html" data-action="open-tabs">Tabs view →</a>
+  </footer>
+
+</div>
+
+<!-- Confirm close — one group at a time. -->
+<div class="modal-backdrop" id="closeModal" role="dialog" aria-modal="true" aria-labelledby="closeTitle">
+  <div class="modal">
+    <div class="modal-eyebrow">Destructive · one group</div>
+    <h2 id="closeTitle">Close this group?</h2>
+    <p id="closeBody">Every tab in this group will close. Bookmarks and saved-for-later items stay.</p>
+    <div class="modal-tab-list" id="closeTabList"></div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="confirmClose">Close group</button>
+      <button class="btn modal-cancel" id="cancelClose">Keep it</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="groupsToast">
+  <span class="toast-check" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.4 3.4L13.5 4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </span>
+  <span id="groupsToastText"></span>
+</div>
+
+<script src="groups.js?v=9"></script>
+</body>
+</html>

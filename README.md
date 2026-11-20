@@ -8,7 +8,7 @@
 
 ### A new-tab page that reads like a paper, not a dashboard.
 
-AndyLine replaces Chrome's new-tab page with a quiet, editorial layout of every tab you have open and every bookmark you've kept. Tabs are grouped by domain, with homepages pulled into their own card. Bookmarks are grouped by folder. Saved-for-later sits at the bottom like a reading list.
+AndyLine replaces Chrome's new-tab page with a quiet, editorial layout of every tab you have open and every bookmark you've kept. Tabs are grouped by domain, with homepages pulled into their own card. Bookmarks are grouped by folder. Saved-for-later sits at the bottom like a reading list. And Chrome's native tab groups get their own second page — a control room for seeing, focusing, collapsing, and closing whole groups.
 
 No server. No account. No external API calls. No telemetry. Just a Chrome extension.
 
@@ -45,7 +45,7 @@ Open a new tab. AndyLine is your home now.
 
 **Editorial, not informational.** Most new-tab pages are status bars — counts, sparklines, weather. AndyLine reads like a printed broadsheet: serif headlines, mono captions, generous margins, a single accent color. It is meant to slow you down by half a second, not speed you up.
 
-**Three surfaces, zero settings.** Right now, Bookmarks, Saved for later. Every section is visible by default, every behavior is a sensible default. There are no toggles, no themes to pick, no accounts to configure.
+**Four surfaces, zero settings.** Right now, Bookmarks, Saved for later, and Groups. Every section is visible by default, every behavior is a sensible default. There are no toggles, no themes to pick, no accounts to configure.
 
 **Hand-drawn iconography.** Sixty-two icons, drawn by hand at 16×16, stroke-width 1.25, square line caps. No icon font, no sprite sheet, no emoji. Each domain's icon is shaped for that domain — Gmail is an envelope, GitHub is an octocat silhouette, Stratechery is a paragraph mark.
 
@@ -81,6 +81,8 @@ The right-now section hides itself when there is nothing to manage. Saved for la
 ## Features
 
 - **Domain grouping** — every open tab collapses into its domain. GitHub, Gmail, X, Notion, YouTube, Hacker News — each becomes one card.
+- **Native tab groups dashboard** — a second page that reads every `chrome.tabGroups` group across every window. Each card shows the group's colour, tabs, hosts, active and pinned counts, with Focus / Collapse / Close group actions behind a one-group confirmation.
+- **Group-aware masthead** — the new-tab page shows `N groups · M loose` next to the Groups link, so you can see browser pressure before opening the second page.
 - **Homepages card** — Gmail inbox, X home, YouTube, LinkedIn, GitHub home, Notion home are lifted to the top in their own group so you can jump to "where I usually start" in one click.
 - **Bookmarks panel** — organized by top-level Chrome bookmarks folder. Sub-folders become sub-cards. Each folder card shows six items plus a `+N more` expander.
 - **Duplicate detection** — when the same page is open twice, the card gets a `1 DUPLICATE` chip and a `Close 1` action.
@@ -108,11 +110,14 @@ You open a new tab
   → chrome.storage.local returns your saved-for-later checklist
   → All three sections render side by side, in order: Right now · Bookmarks · Saved for later
   → Click a tab title → chrome.tabs.update(tabId, {active: true}) + chrome.windows.update(windowId, {focused: true})
+  → Click Groups → groups.html reads chrome.tabGroups.query()
+  → One card per group: colour, title, tabs, window, active/pinned counts
+  → Close group → chrome.tabs.remove(all tab ids in that group) after a one-group confirmation
   → Check a saved item → moves to Archive
   → Close a tab → swoosh + confetti, then chrome.tabs.remove(tabId)
 ```
 
-Everything runs inside the Chrome extension sandbox. No external server, no API calls, no data sent anywhere. The extension has zero network permissions in `manifest.json`.
+Everything runs inside the Chrome extension sandbox. No external server, no API calls, no data sent anywhere. The extension has no network permissions in `manifest.json`.
 
 ---
 
@@ -128,7 +133,7 @@ Everything runs inside the Chrome extension sandbox. No external server, no API 
 | Accent | Single cobalt (`#1d4ed8`) | One color, used consistently across both themes |
 | Build | None | Plain HTML + CSS + JS. Open the folder and edit. |
 
-Total extension footprint: **three files** (`manifest.json`, `index.html`, `app.js` + `style.css` + 62 SVG icons). No `node_modules`. No bundler. No TypeScript compile step.
+Total extension footprint: **seven files** (`manifest.json`, `index.html`, `app.js`, `style.css`, `groups.html`, `groups.js`, `groups.css` + 62 SVG icons). No `node_modules`. No bundler. No TypeScript compile step.
 
 ---
 
@@ -138,9 +143,12 @@ Total extension footprint: **three files** (`manifest.json`, `index.html`, `app.
 andyline/
 ├── extension/                  ← Chrome extension source
 │   ├── manifest.json
-│   ├── index.html
+│   ├── index.html             ← new-tab page
 │   ├── app.js
 │   ├── style.css
+│   ├── groups.html            ← tab-groups control room
+│   ├── groups.js
+│   ├── groups.css
 │   ├── icons/                  ← 62 hand-drawn SVG glyphs (16×16)
 │   └── icons-large/            ← Extension toolbar icon (128, 48, 32, 16)
 ├── docs/
@@ -159,6 +167,7 @@ andyline/
 AndyLine is fully local. The extension declares these permissions in `manifest.json`:
 
 - `tabs` — to read open tabs and switch to them
+- `tabGroups` — to read native Chrome tab groups and collapse them
 - `bookmarks` — to read your bookmark tree
 - `storage` — to persist saved-for-later items
 - `chrome_url_overrides.newtab` — to replace the new-tab page
@@ -179,6 +188,7 @@ There is no analytics SDK, no telemetry endpoint, no remote config. If you want 
 **Shipped**
 
 - Domain grouping with homepages card
+- Native Chrome tab groups dashboard (second page)
 - Bookmarks panel organized by top-level folder
 - Save-for-later checklist + archive with search
 - Duplicate detection

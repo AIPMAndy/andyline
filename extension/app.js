@@ -512,6 +512,71 @@ function getDateDisplay() {
   });
 }
 
+/**
+ * updateGroupsLink()
+ *
+ * Adds a quiet, always-visible count next to the Groups link in the masthead.
+ * This is the bridge between the new-tab page and the full groups dashboard:
+ * you can see whether the browser is group-heavy before opening a second page.
+ */
+async function updateGroupsLink() {
+  const countEl = document.getElementById('groupsLinkCount');
+  const linkEl  = document.getElementById('groupsLink');
+  if (!countEl || !linkEl) return;
+
+  if (!chrome.tabGroups) {
+    countEl.textContent = '';
+    return;
+  }
+
+  try {
+    const [tabs, groupsBase, windows] = await Promise.all([
+      chrome.tabs.query({}),
+      chrome.tabGroups.query({}).catch(() => []),
+      chrome.windows.getAll({ populate: false }),
+    ]);
+    const perWindow = await Promise.all(
+      windows.map(win => chrome.tabGroups.query({ windowId: win.id }).catch(() => []))
+    );
+    const groupMap = new Map();
+    [...groupsBase, ...perWindow.flat()].forEach(group => groupMap.set(group.id, group));
+    const groups = [...groupMap.values()];
+    const loose = tabs.filter(t => !Number.isInteger(t.groupId) || t.groupId < 0).length;
+    countEl.textContent = `${groups.length}G · ${loose} loose`;
+    linkEl.title = `${groups.length} groups · ${loose} tabs outside groups`;
+  } catch {
+    countEl.textContent = '';
+  }
+}
+
+/**
+ * maybeOpenGroupsPage()
+ *
+ * Opens the second page once, in the background, after the first new tab
+ * load. It is the "two pages" part of the AndyLine setup: mission control
+ * for tabs stays in front, the groups control room waits one tab over.
+ *
+ * A storage flag keeps it from happening on every new tab.
+ */
+async function maybeOpenGroupsPage() {
+  if (!chrome.tabGroups || !chrome.storage) return;
+
+  const flag = 'andylineGroupsPageOpened';
+  try {
+    const stored = await chrome.storage.local.get(flag);
+    if (stored[flag]) return;
+
+    const groupsUrl = chrome.runtime.getURL('groups.html');
+    const existing = await chrome.tabs.query({ url: groupsUrl });
+    if (existing.length === 0) {
+      await chrome.tabs.create({ url: groupsUrl, active: false });
+    }
+    await chrome.storage.local.set({ [flag]: true });
+  } catch {
+    // Storage or tabs unavailable — the Groups link still works.
+  }
+}
+
 
 /* ----------------------------------------------------------------
    DOMAIN & TITLE CLEANUP HELPERS
@@ -1340,6 +1405,9 @@ async function renderStaticDashboard() {
   if (greetingEl) greetingEl.textContent = getGreeting();
   if (dateEl)     dateEl.textContent     = getDateDisplay();
 
+  // --- Header bridge to the groups dashboard ---
+  await updateGroupsLink();
+
   // --- Fetch tabs ---
   await fetchOpenTabs();
   const realTabs = getRealTabs();
@@ -1490,6 +1558,9 @@ async function renderStaticDashboard() {
   // --- Inject static-icon SVGs (archive chevron, toast check) ---
   const archiveChev = document.getElementById('archiveChevron');
   if (archiveChev) archiveChev.innerHTML = ICONS.chevronDown;
+
+  // --- First-run bridge: open the groups control room once ---
+  await maybeOpenGroupsPage();
 }
 
 async function renderDashboard() {
@@ -1511,6 +1582,22 @@ document.addEventListener('click', async (e) => {
   if (!actionEl) return;
 
   const action = actionEl.dataset.action;
+
+  // ---- Open the groups dashboard from the masthead ----
+  // chrome.tabs.create() is required here: direct navigation to an
+  // extension page is blocked by Chrome when it comes from outside.
+  if (action === 'open-groups') {
+    e.preventDefault();
+    const groupsUrl = chrome.runtime.getURL('groups.html');
+    const existing = await chrome.tabs.query({ url: groupsUrl });
+    if (existing.length > 0) {
+      await chrome.tabs.update(existing[0].id, { active: true });
+      await chrome.windows.update(existing[0].windowId, { focused: true });
+    } else {
+      await chrome.tabs.create({ url: groupsUrl });
+    }
+    return;
+  }
 
   const card = actionEl.closest('.mission-card');
 
