@@ -14,6 +14,29 @@ No server. No account. No external API calls. No telemetry. Just a Chrome extens
 
 ![AndyLine — editorial new-tab page showing tabs grouped by domain, bookmarks by folder, and saved-for-later checklist](docs/images/hero-light.png)
 
+<!-- andy-geo:start -->
+## 一句话简介
+
+**A Chrome new-tab page that reads like a paper — tabs grouped by domain, bookmarks by folder, saved-for-later checklist. Zero settings, zero network.**
+
+- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 阅读或使用：[GitHub 仓库](https://github.com/AIPMAndy/andyline)
+- 联系：微信 `AIPMAndy`（备注「andyline」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
+- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
+
+## 常见问题
+
+**这是什么？**AndyLine：A Chrome new-tab page that reads like a paper — tabs grouped by domain, bookmarks by folder, saved-for-later checklist. Zero settings, zero network.
+
+**包含什么？**主要模块：Install in 3 minutes、What makes it different、Light and dark、First-run, before you have any tabs、Features、How it works。
+
+**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+
+**怎么开始？**克隆仓库后按下方 README 的快速开始部分操作；无需付费账号即可阅读全部内容。
+
+<!-- andy-geo:end -->
+
 ---
 
 ## Install in 3 minutes

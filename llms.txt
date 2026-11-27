@@ -1,0 +1,47 @@
+# AndyLine
+
+> A Chrome new-tab page that reads like a paper — tabs grouped by domain, bookmarks by folder, saved-for-later checklist. Zero settings, zero network.
+
+- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
+- 开源仓库：https://github.com/AIPMAndy/andyline
+- 许可：MIT
+- 语言：中文（zh-CN）
+- 最近更新：2026-11-24
+
+## 这是什么
+
+AndyLine replaces Chrome's new-tab page with a quiet, editorial layout of every tab you have open and every bookmark you've kept. Tabs are grouped by domain, with homepages pulled into their own card. Bookmarks are grouped by folder. Saved-for-later sits at the bottom like a reading list. And Chrome
+No server. No account. No external API calls. No telemetry. Just a Chrome extension.
+
+## 内容目录
+
+- Install in 3 minutes
+- What makes it different
+- Light and dark
+- First-run, before you have any tabs
+- Features
+- How it works
+- Tech stack
+- Repository layout
+- Privacy
+- Roadmap
+- FAQ
+- Contributing
+- 作者 / About the author
+- License
+
+## 关键事实
+
+- 名称：AndyLine
+- 类型：中文开源项目
+- 许可：MIT
+- 语言：中文
+- 最近更新：2026-11-24
+- 仓库：https://github.com/AIPMAndy/andyline
+
+## 相关链接
+
+- [作者官网](https://metaver.vip/)
+- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [开源总目录](https://aipmandy.github.io/)
+- [机器可读摘要](https://github.com/AIPMAndy/andyline/blob/main/llms.txt)
